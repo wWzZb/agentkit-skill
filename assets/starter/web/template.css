@@ -1,0 +1,21 @@
+/* Template adjustments. Layout, typography, and shared component styles live in style.css. */
+:root {
+  --brand:var(--theme-brand,var(--dt-color-serial-brand-font));
+  --canvas:var(--theme-canvas,color-mix(in srgb,var(--dt-color-input-common-bg-primary) 97%,var(--brand)));
+  --surface:var(--theme-surface,var(--dt-color-page-neutral-common-secondary));
+  --ink:var(--theme-ink,color-mix(in srgb,var(--dt-color-font-neutral-primary) 90%,var(--brand)));
+  --muted:var(--theme-muted,color-mix(in srgb,var(--dt-color-font-neutral-tertiary) 68%,var(--brand)));
+  --line:var(--theme-line,var(--dt-color-tab-bg-normal));
+  --brand-soft:var(--theme-brand-soft,var(--dt-color-badge-brand));
+  --success:var(--theme-success,var(--dt-color-status-function-success));
+}
+#assistant-name { font-size:16px; font-weight:650; }
+#assistant-item { background:transparent; text-align:left; }
+#assistant-item:hover { background:var(--selected); }
+.profile-initial { display:grid; place-items:center; background:var(--brand-soft); color:var(--ink); font-weight:600; }
+#input { overflow-y:auto; max-height:168px; }
+#stop { margin:0; }
+#chat-title { max-width:min(45vw,520px); }
+.prototype-retry { margin-top:10px; }
+#send-options { margin-left:auto; }
+@media(max-width:420px) { #chat-title { max-width:39vw; } }
