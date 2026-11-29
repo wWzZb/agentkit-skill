@@ -1,0 +1,71 @@
+<!doctype html>
+<html id="assistant-page" lang="zh-CN" data-theme="light">
+<head id="page-head">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>业务助手</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mascot.css"><link rel="stylesheet" href="template.css">
+<script src="vendor/markdown-it.min.js" defer></script><script src="markdown.js" defer></script>
+<script src="conversation.js" defer></script><script src="execution.js" defer></script><script src="app.js" defer></script>
+</head>
+<body id="assistant-body">
+<svg id="icon-library" class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8H4l1-4a8 8 0 1 1 15-4Z"/><path d="M8 11h8M12 7v8"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-8-8-2ZM11 13 21 3"/></symbol><symbol id="i-thumb-up" viewBox="0 0 24 24"><path d="M7 10v10H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"/><path d="M7 20h9.4a2 2 0 0 0 1.9-1.4l2.2-7A2 2 0 0 0 18.6 9H14l.7-3.5A2.1 2.1 0 0 0 12.6 3L7 10Z"/></symbol><symbol id="i-thumb-down" viewBox="0 0 24 24"><path d="M7 14V4H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Z"/><path d="M7 4h9.4a2 2 0 0 1 1.9 1.4l2.2 7a2 2 0 0 1-1.9 2.6H14l.7 3.5a2.1 2.1 0 0 1-2.1 2.5L7 14Z"/></symbol></defs></svg>
+<div id="layout" class="layout">
+<aside id="sidebar" class="tasks-panel" aria-label="会话侧栏">
+  <div id="sidebar-top" class="sidebar-top">
+    <strong id="assistant-name">业务助手</strong>
+    <button id="close-sidebar" class="icon-button sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="收起会话侧栏"><svg aria-hidden="true"><use href="#i-panel"/></svg></button>
+  </div>
+  <label id="search-label" class="task-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="task-search" type="search" placeholder="搜索…" aria-label="搜索对话"><kbd>⌘ K</kbd></label>
+  <nav id="assistants" class="assistants" aria-label="我的助理">
+    <div id="assistant-section" class="project-label">我的助理</div>
+    <div id="assistant-feature-row" class="assistant-feature-row">
+      <button id="assistant-item" type="button" class="assistant-item active" aria-controls="assistant-conversations"><strong>业务助手</strong></button>
+      <button id="toggle-conversations" type="button" class="conversation-toggle" aria-label="展开或收起对话记录" aria-controls="assistant-conversations" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button>
+    </div>
+    <section id="assistant-conversations" class="assistant-conversations" aria-label="业务助手的对话">
+      <button id="new-task" class="nav-item" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>新建对话</span></button>
+      <div id="history-heading" class="project-label history-heading"><span>对话记录</span><span id="task-count" class="count">0</span></div>
+      <div id="tasks" class="tasks"></div>
+    </section>
+  </nav>
+  <footer id="sidebar-account" class="sidebar-foot" aria-label="当前账号">
+    <div id="account-profile" class="profile">
+      <span id="user-initial" class="profile-avatar profile-initial" aria-hidden="true">访</span>
+      <img id="user-avatar" class="profile-avatar hidden" alt="" width="32" height="32" referrerpolicy="no-referrer">
+      <div id="profile-copy" class="profile-copy">
+        <strong id="user-name">访客</strong>
+        <span id="user-email" class="saved hidden"></span>
+      </div>
+    </div>
+  </footer>
+</aside>
+<main id="chat-main">
+  <header id="chat-header" class="chat-header">
+    <div id="chat-heading" class="chat-heading">
+      <button id="toggle-sidebar" class="icon-button sidebar-toggle mobile-toggle" type="button" aria-controls="sidebar" aria-label="打开会话侧栏" aria-expanded="false"><svg aria-hidden="true"><use href="#i-panel"/></svg></button>
+      <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+      <h1 id="chat-title">业务助手</h1>
+    </div>
+  </header>
+  <div id="chat-body" class="chat-body">
+    <div id="messages" class="messages" aria-label="对话消息" aria-live="polite"></div>
+    <div id="composer-area" class="composer-area">
+      <section id="composer-wrap" class="composer-wrap">
+        <form id="chat-form">
+          <textarea id="input" rows="1" maxlength="4000" placeholder="描述你需要什么帮助…" aria-label="输入需求" required></textarea>
+          <div id="composer-bottom" class="composer-bottom">
+            <span id="activity" class="model-status" role="status"></span>
+            <div id="send-options" class="send-options">
+              <button id="stop" type="button" class="quiet hidden">停止</button>
+              <button id="send" type="submit" aria-label="发送消息"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+</body>
+</html>
